@@ -60,15 +60,16 @@ button:focus-visible {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
   color: var(--white);
-  font-size: 1.3rem;
-  font-weight: 900;
-  letter-spacing: -.08em;
   text-decoration: none;
 }
 
-.brand span {
-  color: var(--blue-light);
+.brand-signature {
+  display: block;
+  width: 58px;
+  height: auto;
 }
 
 .site-nav {
@@ -562,31 +563,31 @@ h2 em,
 }
 
 .connections-section {
-  color: var(--white);
-  background: linear-gradient(120deg, #123b78 0%, #184890 55%, #2b67ac 100%);
+  color: var(--blue);
+  background: var(--white);
 }
 
 .connections-section .eyebrow,
 .connections-section h2,
 .connections-section .section-intro {
-  color: var(--white);
+  color: var(--blue);
 }
 
 .connections-section h2 .heading-dot {
-  color: var(--blue-light);
+  color: var(--blue);
 }
 
 .connection-links {
   display: grid;
-  border-top: 1px solid rgba(255, 255, 255, .4);
+  border-top: 1px solid rgba(24, 72, 144, .25);
 }
 
 .connection-links > a {
   display: grid;
   grid-template-columns: 1fr auto;
   padding: 17px 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, .4);
-  color: var(--white);
+  border-bottom: 1px solid rgba(24, 72, 144, .25);
+  color: var(--blue);
   text-decoration: none;
   transition: padding .25s ease, color .25s ease;
 }
@@ -594,7 +595,7 @@ h2 em,
 .connection-links > a:hover {
   padding-right: 12px;
   padding-left: 12px;
-  color: var(--blue-light);
+  color: #2b67ac;
 }
 
 .connection-links > a > span {
@@ -614,22 +615,59 @@ h2 em,
 .interests-section {
   display: grid;
   gap: 14px;
-  background: var(--white);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "heading"
+    "photo"
+    "copy"
+    "chips";
+  color: var(--white);
+  background: linear-gradient(120deg, #123b78 0%, #184890 55%, #2b67ac 100%);
+}
+
+.interests-photo {
+  grid-area: photo;
+  width: min(100%, 250px);
+  height: 360px;
+  justify-self: center;
+  border-radius: 50% 50% 0 0;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.interests-section .eyebrow,
+.interests-section h2,
+.interests-section .interests-copy {
+  color: var(--white);
+}
+
+.interests-section h2 em {
+  color: var(--blue-light);
+}
+
+.interests-section .placeholder-note {
+  color: rgba(255, 255, 255, .8);
 }
 
 .interests-section .section-heading {
+  grid-area: heading;
   margin-bottom: 0;
+  text-align: center;
 }
 
 .interests-copy {
+  grid-area: copy;
   max-width: 620px;
   column-count: 1;
   column-gap: 30px;
+  text-align: center;
 }
 
 .interest-chips {
+  grid-area: chips;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 9px;
   margin: 6px 0 0;
   padding: 0;
@@ -638,9 +676,9 @@ h2 em,
 
 .interest-chips li {
   padding: 7px 13px;
-  border: 1px solid rgba(24, 72, 144, .25);
+  border: 1px solid rgba(255, 255, 255, .5);
   border-radius: 99px;
-  color: var(--blue);
+  color: var(--white);
   font-size: .78rem;
 }
 
@@ -673,8 +711,7 @@ h2 em,
   gap: 26px;
   margin-top: 32px;
   padding: 13px 20px;
-  border: 3px solid transparent;
-  border-image: linear-gradient(110deg, var(--white), var(--blue-light), #4d8bd4) 1;
+  border: 3px solid var(--white);
   color: var(--white);
   font-weight: 700;
   text-decoration: none;
@@ -718,7 +755,11 @@ h2 em,
 }
 
 .footer-brand {
-  font-size: 1.05rem;
+  flex: 0 0 auto;
+}
+
+.footer-brand .brand-signature {
+  width: 48px;
 }
 
 .hero-topline p:first-child + p {
@@ -790,7 +831,7 @@ h2 em,
   .connection-links {
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, .4);
+    border-bottom: 1px solid rgba(24, 72, 144, .25);
   }
 
   .connection-links > a {
@@ -804,16 +845,29 @@ h2 em,
   }
 
   .interests-section {
-    grid-template-columns: .8fr 1.2fr;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      "photo heading"
+      "photo copy"
+      "photo chips";
     gap: 20px 7%;
+    align-items: start;
+  }
+
+  .interests-photo {
+    width: min(100%, 320px);
+    height: auto;
+    aspect-ratio: 768 / 1099;
+    align-self: center;
   }
 
   .interests-section .section-heading {
-    grid-row: span 2;
+    grid-area: heading;
+    text-align: center;
   }
 
   .interests-copy {
-    column-count: 2;
+    column-count: 1;
   }
 
   .interests-copy > p:first-child {
@@ -822,6 +876,39 @@ h2 em,
 
   .contact-section {
     padding: 110px 7%;
+  }
+}
+
+@media (max-width: 680px) {
+  .site-header {
+    flex-wrap: nowrap;
+    column-gap: 12px;
+  }
+
+  .brand {
+    flex: 0 0 auto;
+  }
+
+  .print-button {
+    flex: 0 0 auto;
+  }
+
+  .site-nav {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+    gap: clamp(6px, 1.3vw, 12px);
+    overflow-x: auto;
+    padding: 0;
+  }
+
+  .site-nav a {
+    flex: 0 0 auto;
+    color: var(--white);
+    font-size: .72rem;
+    text-decoration: none;
+    white-space: nowrap;
   }
 }
 
@@ -849,6 +936,10 @@ h2 em,
     padding-right: 5%;
     padding-left: 5%;
   }
+
+  .site-nav {
+    justify-content: flex-start;
+  }
 }
 
 @media print {
@@ -870,6 +961,7 @@ h2 em,
   }
 
   .hero,
+  .interests-section,
   .connections-section,
   .contact-section,
   .site-footer {
