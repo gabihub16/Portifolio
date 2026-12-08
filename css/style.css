@@ -139,7 +139,6 @@ button:focus-visible {
   align-self: center;
   margin: auto 0;
   text-align: center;
-  animation: rise-in .9s ease-out both;
 }
 
 /* Redimensiona a arte da capa mantendo sua proporcao original. */
@@ -721,18 +720,6 @@ h2 em,
   background: linear-gradient(90deg, rgba(24, 72, 144, .045), transparent);
 }
 
-/* Entrada suave da imagem principal da capa. */
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Telas medias e maiores: habilita navegacao e distribui grades em colunas. */
 @media (min-width: 680px) {
   .site-header {
@@ -824,7 +811,7 @@ h2 em,
   }
 }
 
-/* Celulares: mantem assinatura, menu e botao de impressao na mesma linha. */
+/* Para manter a assinatura, menu e botao de impressao na mesma linha no celular. */
 @media (max-width: 680px) {
   .site-header {
     flex-wrap: nowrap;
@@ -865,7 +852,7 @@ h2 em,
   }
 }
 
-/* Telas muito estreitas: reduz textos e ajusta o menu horizontal. */
+/* reduz textos e ajusta o menu horizontal para usar no celular. */
 @media (max-width: 400px) {
   .hero-bottomline {
     font-size: .42rem;
@@ -939,7 +926,7 @@ h2 em,
   html {
     scroll-behavior: auto;
   }
-
+ 
   *,
   *::before,
   *::after {
