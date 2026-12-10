@@ -19,8 +19,8 @@ Um espaço para apresentar minha trajetória em **Desenvolvimento de Sistemas**,
 
 ## 🧰 Tecnologias
 
-- HTML5
-- CSS3 — layout responsivo com Flexbox e Grid
+- HTML
+- CSS
 
 ## 📁 Organização
 
